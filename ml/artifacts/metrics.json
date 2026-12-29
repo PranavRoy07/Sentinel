@@ -1,0 +1,31 @@
+{
+  "model_version": "sentinel-jit-v2.1",
+  "dataset_rows": 2400,
+  "split": {
+    "train": 1680,
+    "val": 360,
+    "test": 360
+  },
+  "split_strategy": "chronological_no_leakage",
+  "val_roc_auc": 0.8659,
+  "test_roc_auc": 0.8056,
+  "test_pr_auc": 0.5278,
+  "test_brier_score": 0.1229,
+  "base_defect_rate": 0.1944,
+  "precision_at_top_10pct": 0.6111,
+  "lift_at_top_10pct": 3.14,
+  "avg_inference_ms": 0.0003,
+  "training_seconds": 1.043,
+  "global_shap_importance": {
+    "lines_added": 0.376,
+    "lines_deleted": 0.1498,
+    "files_touched": 0.1799,
+    "cyclomatic_complexity": 0.2438,
+    "test_to_code_ratio": 0.3611,
+    "author_experience_prs": 0.1001,
+    "file_bug_history": 0.1834,
+    "semgrep_high_findings": 0.4915,
+    "semgrep_medium_findings": 0.1905,
+    "touches_core_module": 0.163
+  }
+}

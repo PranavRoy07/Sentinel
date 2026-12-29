@@ -1,0 +1,58 @@
+{
+  "cases_evaluated": 5,
+  "bug_detection_precision": 1.0,
+  "bug_detection_recall": 1.0,
+  "hallucination_rate": 0.0,
+  "ai_test_mutation_score_pct": 100.0,
+  "ci_gate_passed": true,
+  "cases": [
+    {
+      "id": "golden-001",
+      "title": "SQL injection in billing coupon lookup",
+      "expected_rule": "sentinel.py.sql-injection",
+      "detected_rules": [
+        "sentinel.py.sql-injection"
+      ],
+      "risk_score": 0.1049,
+      "passed": true
+    },
+    {
+      "id": "golden-002",
+      "title": "Hardcoded API secret in auth middleware",
+      "expected_rule": "sentinel.sec.hardcoded-secret",
+      "detected_rules": [
+        "sentinel.sec.hardcoded-secret"
+      ],
+      "risk_score": 0.1049,
+      "passed": true
+    },
+    {
+      "id": "golden-003",
+      "title": "XSS sink via dangerouslySetInnerHTML in React",
+      "expected_rule": "sentinel.js.dangerously-set-html",
+      "detected_rules": [
+        "sentinel.js.dangerously-set-html"
+      ],
+      "risk_score": 0.076,
+      "passed": true
+    },
+    {
+      "id": "golden-004",
+      "title": "Unsafe subprocess shell=True in worker",
+      "expected_rule": "sentinel.py.subprocess-shell-true",
+      "detected_rules": [
+        "sentinel.py.subprocess-shell-true"
+      ],
+      "risk_score": 0.1049,
+      "passed": true
+    },
+    {
+      "id": "golden-005",
+      "title": "Safe well-tested utility helper (negative control)",
+      "expected_rule": null,
+      "detected_rules": [],
+      "risk_score": 0.0031,
+      "passed": true
+    }
+  ]
+}

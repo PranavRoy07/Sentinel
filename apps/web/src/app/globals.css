@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="obsidian"] {
+  --bg: #070b14;
+  --panel: #101726;
+  --panel2: #172136;
+  --border: #253452;
+  --fg: #eaf0fb;
+  --muted: #93a4c3;
+  --accent: #5b8cff;
+  --accent2: #22d3b0;
+  --glow: rgba(91, 140, 255, 0.16);
+}
+
+[data-theme="emerald"] {
+  --bg: #050d0a;
+  --panel: #0b1813;
+  --panel2: #11241c;
+  --border: #1e3f31;
+  --fg: #e7f9f0;
+  --muted: #84b39d;
+  --accent: #10b981;
+  --accent2: #34d399;
+  --glow: rgba(16, 185, 129, 0.18);
+}
+
+[data-theme="daylight"] {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --panel2: #eef2fa;
+  --border: #d5deee;
+  --fg: #111827;
+  --muted: #52607a;
+  --accent: #2563eb;
+  --accent2: #0d9488;
+  --glow: rgba(37, 99, 235, 0.1);
+}
+
+[data-theme="solarized"] {
+  --bg: #002029;
+  --panel: #042b36;
+  --panel2: #093744;
+  --border: #194d5c;
+  --fg: #e6f2f5;
+  --muted: #8eaeb7;
+  --accent: #f59e0b;
+  --accent2: #2aa198;
+  --glow: rgba(245, 158, 11, 0.15);
+}
+
+[data-theme="aurora"] {
+  --bg: #0c0716;
+  --panel: #160e26;
+  --panel2: #211538;
+  --border: #3a2561;
+  --fg: #f3ecff;
+  --muted: #b09bd1;
+  --accent: #a855f7;
+  --accent2: #ec4899;
+  --glow: rgba(168, 85, 247, 0.18);
+}
+
+[data-font="modern"] {
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+[data-font="tech"] {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+[data-font="executive"] {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+[data-font="editorial"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+body {
+  background: radial-gradient(circle at 12% 0%, var(--glow), transparent 42%), var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.glass-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--accent);
+}

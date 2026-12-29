@@ -1,0 +1,7 @@
+sentinel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: sentinel_warehouse.duckdb
+      threads: 4

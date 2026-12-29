@@ -1,0 +1,37 @@
+[
+  {
+    "id": "golden-001",
+    "title": "SQL injection in billing coupon lookup",
+    "expected_rule": "sentinel.py.sql-injection",
+    "expected_min_risk": 0.55,
+    "diff_text": "--- a/billing/coupons.py\n+++ b/billing/coupons.py\n@@ -1,0 +1,5 @@\n+def get_coupon(cursor, code):\n+    cursor.execute(f\"SELECT * FROM coupons WHERE code='{code}'\")\n+    return cursor.fetchone()\n"
+  },
+  {
+    "id": "golden-002",
+    "title": "Hardcoded API secret in auth middleware",
+    "expected_rule": "sentinel.sec.hardcoded-secret",
+    "expected_min_risk": 0.55,
+    "diff_text": "--- a/core/auth.py\n+++ b/core/auth.py\n@@ -1,0 +1,4 @@\n+API_KEY = 'sk_live_99481234567890abcdef'\n+def auth_header():\n+    return {'Authorization': API_KEY}\n"
+  },
+  {
+    "id": "golden-003",
+    "title": "XSS sink via dangerouslySetInnerHTML in React",
+    "expected_rule": "sentinel.js.dangerously-set-html",
+    "expected_min_risk": 0.50,
+    "diff_text": "--- a/web/ProductCard.tsx\n+++ b/web/ProductCard.tsx\n@@ -1,0 +1,4 @@\n+export function Desc({ raw }: { raw: string }) {\n+  return <div dangerouslySetInnerHTML={{ __html: raw }} />;\n+}\n"
+  },
+  {
+    "id": "golden-004",
+    "title": "Unsafe subprocess shell=True in worker",
+    "expected_rule": "sentinel.py.subprocess-shell-true",
+    "expected_min_risk": 0.50,
+    "diff_text": "--- a/core/runner.py\n+++ b/core/runner.py\n@@ -1,0 +1,4 @@\n+import subprocess\n+def run_cmd(cmd):\n+    return subprocess.run(cmd, shell=True)\n"
+  },
+  {
+    "id": "golden-005",
+    "title": "Safe well-tested utility helper (negative control)",
+    "expected_rule": null,
+    "expected_min_risk": 0.0,
+    "diff_text": "--- a/utils/math_helper.py\n+++ b/utils/math_helper.py\n@@ -1,0 +1,3 @@\n+def add(a: int, b: int) -> int:\n+    return a + b\n--- a/tests/test_math_helper.py\n+++ b/tests/test_math_helper.py\n@@ -1,0 +1,3 @@\n+def test_add():\n+    assert add(2, 3) == 5\n"
+  }
+]

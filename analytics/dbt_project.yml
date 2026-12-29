@@ -1,0 +1,13 @@
+name: sentinel_analytics
+version: '1.0.0'
+config-version: 2
+profile: sentinel
+model-paths: ["models"]
+models:
+  sentinel_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

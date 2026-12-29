@@ -1,0 +1,72 @@
+{
+  "model_version": "sentinel-jit-v2.1",
+  "algorithm": "L2-Calibrated Log-Odds Risk Model (Exact Linear SHAP)",
+  "features": [
+    "lines_added",
+    "lines_deleted",
+    "files_touched",
+    "cyclomatic_complexity",
+    "test_to_code_ratio",
+    "author_experience_prs",
+    "file_bug_history",
+    "semgrep_high_findings",
+    "semgrep_medium_findings",
+    "touches_core_module"
+  ],
+  "log1p_indices": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "mean": [
+    3.998059,
+    3.279396,
+    1.460608,
+    9.685905,
+    0.359567,
+    3.082507,
+    1.8,
+    0.360119,
+    0.796429,
+    0.364286
+  ],
+  "std": [
+    1.066903,
+    1.026137,
+    0.557102,
+    6.08362,
+    0.203573,
+    0.890416,
+    1.357694,
+    0.558019,
+    0.885188,
+    0.481229
+  ],
+  "weights": [
+    0.468628,
+    0.188389,
+    0.227173,
+    0.317604,
+    -0.401185,
+    -0.121478,
+    0.223423,
+    0.580102,
+    0.235483,
+    0.170503
+  ],
+  "bias": -1.448937,
+  "best_l2": 0.05,
+  "global_shap_importance": {
+    "lines_added": 0.376,
+    "lines_deleted": 0.1498,
+    "files_touched": 0.1799,
+    "cyclomatic_complexity": 0.2438,
+    "test_to_code_ratio": 0.3611,
+    "author_experience_prs": 0.1001,
+    "file_bug_history": 0.1834,
+    "semgrep_high_findings": 0.4915,
+    "semgrep_medium_findings": 0.1905,
+    "touches_core_module": 0.163
+  }
+}

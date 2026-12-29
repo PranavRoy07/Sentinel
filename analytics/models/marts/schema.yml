@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: fct_pull_requests
+    columns:
+      - name: pr_id
+        tests: [unique, not_null]
+      - name: risk_tier
+        tests:
+          - accepted_values:
+              values: ['LOW', 'MEDIUM', 'HIGH']
+  - name: dim_repos
+    columns:
+      - name: repo_id
+        tests: [unique, not_null]

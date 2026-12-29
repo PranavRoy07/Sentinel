@@ -1,0 +1,17 @@
+name: Sentinel LLM & QA Eval Gate
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/api/requirements.txt
+      - run: python ml/train.py
+      - run: python evals/run_evals.py
+      - run: python analytics/run_analytics.py
