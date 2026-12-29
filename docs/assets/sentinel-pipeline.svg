@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="Sentinel Animated Pipeline Architecture">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="100%" stop-color="#13162d"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b8cff"/>
+      <stop offset="100%" stop-color="#22d3b0"/>
+    </linearGradient>
+    <style>
+      .flow { stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+      .dot1 { animation: pulseNode 2.5s ease-in-out infinite; }
+      .dot2 { animation: pulseNode 2.5s ease-in-out 0.4s infinite; }
+      .dot3 { animation: pulseNode 2.5s ease-in-out 0.8s infinite; }
+      .dot4 { animation: pulseNode 2.5s ease-in-out 1.2s infinite; }
+      .dot5 { animation: pulseNode 2.5s ease-in-out 1.6s infinite; }
+      @keyframes dash { to { stroke-dashoffset: -16; } }
+      @keyframes pulseNode { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="220" rx="16" fill="url(#pbg)" stroke="#263457" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#93a4c3" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">END-TO-END AUTOMATED PIPELINE · LIVE IN PRODUCTION</text>
+
+  <!-- Animated connector lines -->
+  <line class="flow" x1="216" y1="118" x2="262" y2="118" stroke="#5b8cff" stroke-width="2.5"/>
+  <line class="flow" x1="446" y1="118" x2="492" y2="118" stroke="#8b5cf6" stroke-width="2.5"/>
+  <line class="flow" x1="676" y1="118" x2="722" y2="118" stroke="#ec4899" stroke-width="2.5"/>
+  <line class="flow" x1="906" y1="118" x2="952" y2="118" stroke="#22d3b0" stroke-width="2.5"/>
+
+  <!-- Stage 1 -->
+  <g>
+    <rect x="30" y="60" width="186" height="116" rx="12" fill="#121a2f" stroke="#314675" stroke-width="1.5"/>
+    <circle class="dot1" cx="48" cy="80" r="4.5" fill="#60a5fa"/>
+    <text x="60" y="84" fill="#60a5fa" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">01 · INGEST</text>
+    <text x="44" y="110" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">PR Webhook / UI</text>
+    <text x="44" y="132" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">HMAC-SHA256 auth</text>
+    <text x="44" y="150" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">0-dupe idempotency</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="260" y="60" width="186" height="116" rx="12" fill="#121a2f" stroke="#314675" stroke-width="1.5"/>
+    <circle class="dot2" cx="278" cy="80" r="4.5" fill="#818cf8"/>
+    <text x="290" y="84" fill="#818cf8" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">02 · PARSE</text>
+    <text x="274" y="110" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Diff + Static Rules</text>
+    <text x="274" y="132" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">Complexity &amp; churn</text>
+    <text x="274" y="150" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">SQLi / XSS / Secrets</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g>
+    <rect x="490" y="60" width="186" height="116" rx="12" fill="#121a2f" stroke="#47337a" stroke-width="1.5"/>
+    <circle class="dot3" cx="508" cy="80" r="4.5" fill="#c084fc"/>
+    <text x="520" y="84" fill="#c084fc" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">03 · ML RISK</text>
+    <text x="504" y="110" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">JIT Model + SHAP</text>
+    <text x="504" y="132" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">0.8056 Test ROC-AUC</text>
+    <text x="504" y="150" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">Per-PR risk drivers</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g>
+    <rect x="720" y="60" width="186" height="116" rx="12" fill="#121a2f" stroke="#612d5d" stroke-width="1.5"/>
+    <circle class="dot4" cx="738" cy="80" r="4.5" fill="#f472b6"/>
+    <text x="750" y="84" fill="#f472b6" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">04 · AI AGENT</text>
+    <text x="734" y="110" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">Test Generator</text>
+    <text x="734" y="132" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">2-tier model router</text>
+    <text x="734" y="150" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">Diff-hash $0 caching</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g>
+    <rect x="950" y="60" width="220" height="116" rx="12" fill="#102226" stroke="url(#cardStroke)" stroke-width="1.8"/>
+    <circle class="dot5" cx="968" cy="80" r="4.5" fill="#22d3b0"/>
+    <text x="980" y="84" fill="#22d3b0" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">05 · PROVE &amp; SHIP</text>
+    <text x="964" y="110" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">AST Mutation Lab</text>
+    <text x="964" y="132" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="11.5">Kills real AST mutants</text>
+    <text x="964" y="150" fill="#22d3b0" font-family="Inter,system-ui,sans-serif" font-size="11.5">Dashboard + dbt + CI Gate</text>
+  </g>
+
+  <text x="600" y="202" text-anchor="middle" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="11">Vercel Next.js 14 Dashboard  ⇄  Render FastAPI Engine  ⇄  SQLite / PostgreSQL + dbt Marts + Prometheus /metrics</text>
+</svg>
