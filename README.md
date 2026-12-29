@@ -8,11 +8,11 @@
 
 <br />
 
-`⚡ FASTAPI LIVE` &nbsp; `🧠 ML ROC-AUC: 0.8056` &nbsp; `🎯 TOP-10% LIFT: 3.14×` &nbsp; `🧬 AST MUTATION VERIFIED` &nbsp; `✅ EVAL CI GATE: PASS` &nbsp; `🎨 5 THEMES · 4 FONTS`
+`⚡ FASTAPI LIVE` &nbsp; `🧠 ML ROC-AUC: 0.8056` &nbsp; `🎯 TOP-10% LIFT: 3.14×` &nbsp; `🧬 AST MUTATION: 5/5 KILLED` &nbsp; `✅ EVAL CI GATE: PASS` &nbsp; `🎨 5 THEMES · 4 FONTS`
 
 </div>
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## 🎯 Why Sentinel Exists
 
@@ -25,22 +25,22 @@ Engineering teams merge dozens to hundreds of pull requests every week, yet prod
 4. **Proves generated tests actually work** by executing them inside an isolated **Python AST Mutation Testing sandbox** — mutating operators/conditions (`+`↔`-`, `>`↔`<=`, `*`↔`//`) and verifying that the tests kill real mutants.
 5. **Surfaces executive & QA intelligence** through a **5-theme / 4-font Next.js 14 dashboard**, `dbt` analytics marts, a golden CI eval gate, and Prometheus observability.
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## 🌍 How Anyone Can Use Sentinel (3 Ways)
 
-> **Built so anyone can use it immediately:** Every developer, code reviewer, QA engineer, team lead, or recruiter can use Sentinel online with zero setup, connect their own GitHub repository automatically, or self-host privately.
+> **Designed for everyone to use immediately:** Whether you are a developer checking your own code, a team lead reviewing pull requests, a QA engineer auditing mutation scores, or an evaluator testing the platform — Sentinel works online in seconds with zero setup, connects to any GitHub repo via webhook, or self-hosts privately.
 
 <table>
   <tr>
     <td width="33%" valign="top">
       <h3>🌐 1. Use Online Instantly</h3>
-      <p><b>Best for:</b> Any developer, student, reviewer, or evaluator — <b>no login or install required</b>.</p>
+      <p><b>Best for:</b> Any developer, student, reviewer, or recruiter — <b>zero login, zero install</b>.</p>
       <ol>
-        <li>Open <a href="https://web-tau-flax-48.vercel.app/"><b>Sentinel Live Dashboard</b></a>.<br/><sub><i>(Tip: Render free tier sleeps after 15 min idle — open <code>/health</code> on the Render URL once if it starts in Demo Mode.)</i></sub></li>
+        <li>Open <a href="https://web-tau-flax-48.vercel.app/"><b>Sentinel Live Dashboard</b></a>.<br/><sub><i>(Render free tier sleeps after 15 min idle — open <code>/health</code> on the Render URL once if the badge starts in Demo Mode.)</i></sub></li>
         <li>Click <b>Live PR Analyzer &amp; Mutation Lab</b>.</li>
-        <li>Paste any <code>git diff</code> (and optional Python source) or click <b>Preset 1 / 2 / 3</b>.</li>
-        <li>Click <b>Run Sentinel Pipeline</b> for live ML risk, SHAP bars, security alerts, and real AST mutant kills.</li>
+        <li>Paste any <code>git diff</code> (and optional Python code) or click <b>Preset 1 / 2 / 3</b>.</li>
+        <li>Click <b>Run Sentinel Pipeline</b> for live ML risk, SHAP bars, security fixes, and real AST mutant kills.</li>
         <li>Click a 2nd time to verify <b>Cache Hit: YES ($0)</b>.</li>
       </ol>
     </td>
@@ -49,12 +49,12 @@ Engineering teams merge dozens to hundreds of pull requests every week, yet prod
       <p><b>Best for:</b> Teams &amp; open-source maintainers who want <b>automated PR analysis</b>.</p>
       <ol>
         <li>Open your GitHub repo → <b>Settings → Webhooks → Add webhook</b>.</li>
-        <li><b>Payload URL:</b><br/>append <code>/webhooks/github</code> to the Render base URL:<br/><code>https://sentinel-api-k8xm.onrender.com/</code></li>
+        <li><b>Payload URL:</b><br/>append <code>/webhooks/github</code> to:<br/><code>https://sentinel-api-k8xm.onrender.com/</code></li>
         <li><b>Content type:</b> <code>application/json</code></li>
         <li><b>Secret:</b> Set your shared HMAC-SHA256 secret.</li>
         <li><b>Events:</b> Select <b>Pull requests</b> and save.</li>
       </ol>
-      <p>Every PR is HMAC-verified, deduplicated by <code>X-GitHub-Delivery</code>, scored, and persisted live.</p>
+      <p>Every PR is HMAC-verified, deduplicated by <code>X-GitHub-Delivery</code>, scored, and logged live on the dashboard.</p>
     </td>
     <td width="33%" valign="top">
       <h3>🖥️ 3. Self-Host Privately</h3>
@@ -63,19 +63,33 @@ Engineering teams merge dozens to hundreds of pull requests every week, yet prod
         <li>Clone the repository:<br/><code>git clone https://github.com/PranavRoy07/Sentinel</code></li>
         <li><b>One-command Docker start:</b><br/><code>docker compose up --build</code></li>
         <li>Or run directly in <b>VS Code</b> (SQLite zero-config default — see <a href="#run-locally-in-vs-code-windows--mac--linux">Local Setup</a> below).</li>
-        <li>Deploy your own free instance using <code>infra/render.yaml</code> + Vercel (<code>apps/web</code>).</li>
+        <li>Deploy your own free cloud instance using <code>infra/render.yaml</code> + Vercel (<code>apps/web</code>).</li>
       </ol>
     </td>
   </tr>
 </table>
 
----
+### 👥 Who Uses Sentinel & How It Helps Every Role
+| Role | Daily Workflow in Sentinel | Concrete Benefit |
+| :--- | :--- | :--- |
+| **Software Engineers** | Paste a `git diff` into **Live PR Analyzer** before opening a PR | Catches SQLi/XSS/secret bugs early and gets ready-to-paste, mutation-verified unit tests |
+| **Code Reviewers & Tech Leads** | Filter **PR Triage & SHAP** by `HIGH` risk instead of reviewing blindly | Focuses review time on the riskiest 10% of PRs (`3.14×` defect lift) with clear SHAP explanations |
+| **QA / SDET Engineers** | Audit **AST Mutation Results** & **QA & LLM Evals** | Proves AI-generated tests genuinely kill mutants and blocks quality regressions in CI |
+| **Engineering Managers** | Inspect **Repo Health & Hotspots** (`dbt dim_repos`) & **SLOs** | Pinpoints recurring bug-hotspot files and tracks LLM token spend savings via diff-hash caching |
 
-## 🖼️ Live UI Showcase — All 5 Themes, 4 Font Pairings & 5 Views
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
-Every screenshot below is captured live from **`https://web-tau-flax-48.vercel.app/`** connected to **`FASTAPI LIVE`** on Render:
+## 🎨 Live UI Showcase — All 5 Themes, 4 Font Pairings & 5 Views
 
-| # | Dashboard View | Theme Used | Font Pairing Used | Key Live Output Shown |
+<div align="center">
+  <img src="docs/assets/sentinel-themes-strip.svg" alt="Sentinel 5 Live Themes and 4 Font Pairings" width="100%" />
+</div>
+
+<br />
+
+Every screenshot below is captured directly from the live production deployment (**`https://web-tau-flax-48.vercel.app/`** connected to **`FASTAPI LIVE`** on Render):
+
+| # | Dashboard View | Theme Used | Font Pairing Used | Live Output Highlight |
 | :---: | :--- | :--- | :--- | :--- |
 | **01** | **PR Triage & SHAP** | `Obsidian Cyber` | `Inter + JetBrains` | Live webhook PR `#99`, SHAP risk-driver bars, unified diff, KPIs (`0.8056` ROC-AUC, `87.3%` Avg Mutation) |
 | **02** | **Live PR Analyzer & Mutation Lab** | `Violet Aurora` | `Inter + JetBrains` | Preset 1 SQLi + Discount Engine, `0.052 ms` inference, `Cache Hit: YES ($0)`, 5-step trace, **`5/5` AST mutants killed (`100%`)** |
@@ -83,22 +97,22 @@ Every screenshot below is captured live from **`https://web-tau-flax-48.vercel.a
 | **04** | **QA & LLM Evals** | `Solarized Slate` | `Plus Jakarta + IBM` | Golden Eval Suite & CI Gate (`CI GATE: PASSED`, `100%` Recall, `100%` Precision, `0%` Hallucination, `100%` AST Mutation) |
 | **05** | **Observability & Architecture** | `Daylight Editorial` | `Fraunces + Source` | SLOs & Cost Optimization checklist (HMAC-SHA256, 2-tier LLM router, `$0` cache, `/metrics`) + 8-Phase Completion (`P0`–`P7`) |
 
-### 1. PR Triage & SHAP — `Obsidian Cyber` · `Inter + JetBrains`
-<img src="docs/assets/01-pr-triage-obsidian-cyber.jpg" alt="PR Triage & SHAP in Obsidian Cyber theme with Inter + JetBrains fonts" width="100%" />
+### 01 · PR Triage & SHAP — `Obsidian Cyber` · `Inter + JetBrains`
+<img src="docs/assets/01-pr-triage-obsidian-cyber.png" alt="PR Triage & SHAP in Obsidian Cyber theme with Inter + JetBrains fonts" width="100%" />
 
-### 2. Live PR Analyzer & AST Mutation Lab — `Violet Aurora` · `Inter + JetBrains`
+### 02 · Live PR Analyzer & AST Mutation Lab — `Violet Aurora` · `Inter + JetBrains`
 <img src="docs/assets/02-live-analyzer-mutation-lab-violet-aurora.png" alt="Live PR Analyzer & AST Mutation Lab in Violet Aurora theme with Inter + JetBrains fonts" width="100%" />
 
-### 3. Repo Health & Defect Hotspots — `Emerald Terminal` · `Space Grotesk + Fira`
-<img src="docs/assets/03-repo-health-hotspots-emerald-terminal.jpg" alt="Repo Health & Hotspots in Emerald Terminal theme with Space Grotesk + Fira fonts" width="100%" />
+### 03 · Repo Health & Defect Hotspots — `Emerald Terminal` · `Space Grotesk + Fira`
+<img src="docs/assets/03-repo-health-hotspots-emerald-terminal.png" alt="Repo Health & Hotspots in Emerald Terminal theme with Space Grotesk + Fira fonts" width="100%" />
 
-### 4. QA & LLM Evals CI Gate — `Solarized Slate` · `Plus Jakarta + IBM`
+### 04 · QA & LLM Evals CI Gate — `Solarized Slate` · `Plus Jakarta + IBM`
 <img src="docs/assets/04-qa-llm-evals-solarized-slate.png" alt="QA & LLM Evals in Solarized Slate theme with Plus Jakarta + IBM fonts" width="100%" />
 
-### 5. Observability, SLOs & 8-Phase Architecture — `Daylight Editorial` · `Fraunces + Source`
-<img src="docs/assets/05-observability-architecture-daylight-editorial.jpg" alt="Observability & Architecture in Daylight Editorial theme with Fraunces + Source fonts" width="100%" />
+### 05 · Observability, SLOs & 8-Phase Architecture — `Daylight Editorial` · `Fraunces + Source`
+<img src="docs/assets/05-observability-architecture-daylight-editorial.png" alt="Observability & Architecture in Daylight Editorial theme with Fraunces + Source fonts" width="100%" />
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## ⚡ Animated Pipeline & System Architecture
 
@@ -107,7 +121,7 @@ Every screenshot below is captured live from **`https://web-tau-flax-48.vercel.a
 </div>
 
 <details>
-<summary><b>📐 View Interactive Mermaid Architecture Diagram</b></summary>
+<summary><b>📐 Expand Interactive Mermaid Architecture Diagram</b></summary>
 
 ```mermaid
 flowchart LR
@@ -124,11 +138,15 @@ flowchart LR
 
 </details>
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## 📊 Verified ML, QA & Eval Benchmarks
 
-Every metric below is reproduced directly by running `ml/train.py`, `unittest`, `evals/run_evals.py`, and `analytics/run_analytics.py`:
+<div align="center">
+  <img src="docs/assets/sentinel-benchmarks.svg" alt="Sentinel Verified Radial Benchmarks" width="100%" />
+</div>
+
+<br />
 
 | Domain | Metric | Target | Verified Result | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -141,7 +159,7 @@ Every metric below is reproduced directly by running `ml/train.py`, `unittest`, 
 | **Webhook Security** | Replay Duplicate Jobs | 0 | **`0` duplicates** (live Render verified) | ✅ PASS |
 | **Backend & Analytics** | Unit, Contract & `dbt` Quality Tests | 100% | **`6/6` API/Contract + `dbt` PASS** | ✅ PASS |
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## 📡 Live REST API Reference
 
@@ -158,7 +176,7 @@ Base URL: **[`https://sentinel-api-k8xm.onrender.com/`](https://sentinel-api-k8x
 | `POST` | `/webhooks/github` | GitHub PR webhook receiver with `X-Hub-Signature-256` HMAC verification & `X-GitHub-Delivery` idempotency |
 | `GET` | `/api/analytics/overview` | Executive KPIs, `dim_repos` health summary, bug hotspots, ML metrics, and eval gate status |
 
----
+<img src="docs/assets/sentinel-divider.svg" alt="divider" width="100%" />
 
 ## 🛠️ Run Locally in VS Code (Windows / Mac / Linux)
 
@@ -246,7 +264,7 @@ Sentinel/
 
 </details>
 
----
+<br />
 
 <div align="center">
 

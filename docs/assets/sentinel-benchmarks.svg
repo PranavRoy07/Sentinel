@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="Sentinel Verified ML and QA Benchmarks">
+  <defs>
+    <linearGradient id="bbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c18"/>
+      <stop offset="100%" stop-color="#14112b"/>
+    </linearGradient>
+    <style>
+      .ringAnim { stroke-dasharray: 251; animation: drawRing 2.2s ease-out forwards; }
+      .glowDot { animation: blink 2.2s ease-in-out infinite; }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    </style>
+  </defs>
+  <rect width="1200" height="220" rx="16" fill="url(#bbg)" stroke="#27355a" stroke-width="1.5"/>
+  <circle class="glowDot" cx="34" cy="30" r="4.5" fill="#22d3b0"/>
+  <text x="48" y="34" fill="#93a4c3" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">VERIFIED PRODUCTION BENCHMARKS · REPRODUCIBLE VIA ML/TRAIN.PY &amp; EVALS/RUN_EVALS.PY</text>
+
+  <!-- Gauge 1: ROC-AUC -->
+  <g transform="translate(130, 124)">
+    <circle r="44" fill="#0f172a" stroke="#1e293b" stroke-width="8"/>
+    <circle r="44" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" stroke-dasharray="223 276" transform="rotate(-90)"/>
+    <text y="6" text-anchor="middle" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="800">0.8056</text>
+    <text y="68" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">TEST ROC-AUC</text>
+    <text y="84" text-anchor="middle" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="10.5">Target ≥ 0.75</text>
+  </g>
+
+  <!-- Gauge 2: Top 10% Lift -->
+  <g transform="translate(365, 124)">
+    <circle r="44" fill="#0f172a" stroke="#1e293b" stroke-width="8"/>
+    <circle r="44" fill="none" stroke="#a855f7" stroke-width="8" stroke-linecap="round" stroke-dasharray="242 276" transform="rotate(-90)"/>
+    <text y="6" text-anchor="middle" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800">3.14×</text>
+    <text y="68" text-anchor="middle" fill="#c084fc" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">TOP-10% LIFT</text>
+    <text y="84" text-anchor="middle" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="10.5">Target ≥ 2.0×</text>
+  </g>
+
+  <!-- Gauge 3: AST Mutation Kill -->
+  <g transform="translate(600, 124)">
+    <circle r="44" fill="#0f172a" stroke="#1e293b" stroke-width="8"/>
+    <circle r="44" fill="none" stroke="#22d3b0" stroke-width="8" stroke-linecap="round" stroke-dasharray="276 276" transform="rotate(-90)"/>
+    <text y="6" text-anchor="middle" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800">100%</text>
+    <text y="68" text-anchor="middle" fill="#22d3b0" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">AST MUTATION</text>
+    <text y="84" text-anchor="middle" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="10.5">5/5 killed live</text>
+  </g>
+
+  <!-- Gauge 4: Eval Recall & Precision -->
+  <g transform="translate(835, 124)">
+    <circle r="44" fill="#0f172a" stroke="#1e293b" stroke-width="8"/>
+    <circle r="44" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-dasharray="276 276" transform="rotate(-90)"/>
+    <text y="6" text-anchor="middle" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800">100%</text>
+    <text y="68" text-anchor="middle" fill="#34d399" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">EVAL RECALL</text>
+    <text y="84" text-anchor="middle" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="10.5">0% Hallucination</text>
+  </g>
+
+  <!-- Gauge 5: Webhook Idempotency -->
+  <g transform="translate(1070, 124)">
+    <circle r="44" fill="#0f172a" stroke="#1e293b" stroke-width="8"/>
+    <circle r="44" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" stroke-dasharray="276 276" transform="rotate(-90)"/>
+    <text y="6" text-anchor="middle" fill="#eaf0fb" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800">0</text>
+    <text y="68" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">DUP WEBHOOKS</text>
+    <text y="84" text-anchor="middle" fill="#93a4c3" font-family="Inter,system-ui,sans-serif" font-size="10.5">HMAC-SHA256</text>
+  </g>
+</svg>
